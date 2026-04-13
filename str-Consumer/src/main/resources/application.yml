@@ -1,0 +1,26 @@
+server:
+  port: 8100
+
+spring:
+  # 1. Configuración de Kafka (la que ya tenías)
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: group-1
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+  # 2. Configuración de la Base de Datos (Lo que te falta)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/kafka_db
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  # 3. Configuración de JPA/Hibernate (Para que cree la tabla sola)
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update # Esto crea la tabla automáticamente si no existe
+    show-sql: true     # Para que veas en consola qué está guardando
